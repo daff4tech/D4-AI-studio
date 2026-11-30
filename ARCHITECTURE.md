@@ -72,7 +72,7 @@ The runtime has no cloud provider adapters for Gemini, HF, image hosting, video 
 
 - Pillow writes 960×540 PNG scene plates, with recurring hero palette and environment layers.
 - FFmpeg turns each plate into its own MP4 with time-varying zoom and sinusoidal pan, then concatenates clips. This is genuine camera motion but not articulated character movement, lip-sync or diffusion-generated motion.
-- Original ambient WAV is synthesized from low-volume harmonic oscillators; no sampled composition is included.
+- Original ambient WAV is synthesized from chord pads and a soft bell motif; no sampled composition is included. FFmpeg loudness-normalizes the exported track for ordinary playback, and QA checks audio peak/mean levels to catch silent exports.
 - Scene-aligned subtitles are emitted in an SRT sidecar. MP4 currently carries audio streams and keeps SRT separate for broad player compatibility.
 - If configured Piper synthesis succeeds, one local voice is generated scene by scene from narration plus dialogue; scene duration is extended when needed before SRT timing. FFmpeg mixes speech with the ambient bed at a lower music level. Distinct per-character voices, expressive prosody and lip sync are not available. UI reports missing TTS clearly.
 - FFprobe writes its JSON report when installed. Without it, FFmpeg parses stream metadata and performs a full decode check. QA also verifies every scene image, subtitle cue count and expected duration.

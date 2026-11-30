@@ -33,6 +33,7 @@ def test_full_free_mode_story_to_mp4(tmp_path, monkeypatch):
     qa=run("qa")["qa"]
     assert qa["status"]=="passed",qa
     assert qa["scene_assets_verified"]==4
+    assert float(qa["audio_levels_db"]["peak_db"])>-12,qa["audio_levels_db"]
     assert client.get(f"/api/projects/{pid}/export/subtitles").status_code==200
     saved=json.loads((main.DATA/pid/"project.json").read_text())
     assert saved["stages"][-1]["status"]=="complete"

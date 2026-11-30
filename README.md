@@ -35,7 +35,7 @@ API documentation is at `/docs`; health and provider readiness are at `/api/heal
 - Editable scene narration, descriptions and duration; individual artwork regeneration.
 - Consistent recurring stylized 2D protagonist palette/shapes across generated scene plates.
 - FFmpeg-rendered scene clips with time-varying pan/zoom, merged into MP4.
-- Procedurally synthesized ambient WAV and timed Indonesian SRT.
+- Procedurally synthesized ambient music (normalized for playback) and timed Indonesian SRT; QA checks that the exported audio is non-silent. Narration still requires a configured local Piper voice model.
 - Optional scene-timed Piper narration mixed with the ambient score using one selected voice; distinct character voices/lip sync are unavailable. No paid fallback.
 - Per-project asset/checkpoint persistence, retries and error log.
 - FFprobe metadata report when available, image decode QA and export preview/download.

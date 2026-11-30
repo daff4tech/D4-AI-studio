@@ -215,8 +215,11 @@ def ffmpeg_executable() -> str | None:
     except (ImportError,RuntimeError,OSError): return None
 
 def make_music(dest: Path, duration: int) -> None:
-    # Original synthesized ambient bed; not sourced from a copyrighted recording.
-    rate=22050; total=max(1,duration)*rate
+    # Original synthesized ambient score (harmonic pads + soft bell motif); no sampled recording.
+    # Keep healthy playback loudness; FFmpeg applies final loudness normalization at export.
+    rate=22050; duration=max(1,duration); total=duration*rate
+    chords=[(110.00,164.81,220.00),(87.31,130.81,174.61),(98.00,146.83,196.00),(130.81,164.81,196.00)]
+    melody=(440.00,523.25,659.25,587.33,523.25,392.00,440.00,329.63)
     dest.parent.mkdir(parents=True,exist_ok=True)
     with wave.open(str(dest),"wb") as out:
         out.setnchannels(1); out.setsampwidth(2); out.setframerate(rate)
@@ -224,8 +227,13 @@ def make_music(dest: Path, duration: int) -> None:
         for start in range(0,total,chunk):
             data=bytearray()
             for n in range(start,min(start+chunk,total)):
-                t=n/rate; fade=min(1,t/2,(duration-t)/2)
-                val=(math.sin(2*math.pi*110*t)+0.52*math.sin(2*math.pi*164.81*t)+0.33*math.sin(2*math.pi*220*t))*0.055*max(0,fade)
+                t=n/rate; fade=max(0,min(1,t/1.5,(duration-t)/1.5))
+                chord=chords[int(t//7)%len(chords)]
+                pad=sum(math.sin(2*math.pi*f*t)+0.18*math.sin(4*math.pi*f*t) for f in chord)/len(chord)
+                note_pos=t%1.75; note=melody[int(t//1.75)%len(melody)]
+                bell=(math.sin(2*math.pi*note*note_pos)+0.24*math.sin(4*math.pi*note*note_pos))*math.exp(-2.4*note_pos)
+                # A warmer pad and gentle midrange motif are deliberately audible on laptop speakers.
+                val=(0.29*pad+0.20*bell)*fade
                 data.extend(int(max(-1,min(1,val))*32767).to_bytes(2,"little",signed=True))
             out.writeframes(data)
 
@@ -272,7 +280,7 @@ def create_video(project: dict[str, Any], folder: Path) -> tuple[bool,str]:
         cmd += ["-filter_complex",";".join(filters),"-map","0:v:0","-map","[mixed]"]
     else:
         cmd += ["-map","0:v:0","-map","1:a:0"]
-    cmd += ["-c:v","copy","-c:a","aac","-b:a","128k","-shortest","-movflags","+faststart",str(out)]
+    cmd += ["-c:v","copy","-c:a","aac","-b:a","160k","-af","loudnorm=I=-16:TP=-1.5:LRA=7","-shortest","-movflags","+faststart",str(out)]
     # Keep SRT as a separate file; avoids font-dependent burned-in captions and keeps broad playback support.
     run=subprocess.run(cmd,capture_output=True,text=True,timeout=240)
     if run.returncode: return False,"Final mux failed: "+run.stderr[-700:]
@@ -359,7 +367,7 @@ def stage_action(project: dict[str, Any], stage: str) -> str:
         project["video_url"]=f"/api/projects/{project['id']}/video"
         return msg
     if stage=="qa":
-        issues=[]; assets=[]
+        issues=[]; warnings=[]; assets=[]; audio_levels={}
         for i,s in enumerate(project["story"]["scenes"]):
             img=folder/f"scene_{i+1:02d}.png"
             if img.exists():
@@ -390,6 +398,19 @@ def stage_action(project: dict[str, Any], stage: str) -> str:
                     if abs(measured_fps-int(project.get("settings",{}).get("fps",24)))>0.1: issues.append("Frame rate does not match selected profile")
                 except (ValueError,ZeroDivisionError,AttributeError): issues.append("Frame rate could not be verified")
         elif video.exists(): issues.append("FFprobe unavailable; stream and duration checks not performed")
+        if video.exists():
+            ffmpeg=ffmpeg_executable()
+            if ffmpeg:
+                levels=subprocess.run([ffmpeg,"-hide_banner","-i",str(video),"-vn","-af","volumedetect","-f","null","-"],capture_output=True,text=True,timeout=60)
+                output=levels.stderr
+                mean=re.search(r"mean_volume:\s*(-?inf|[-+]?\d+(?:\.\d+)?)\s*dB",output)
+                peak=re.search(r"max_volume:\s*(-?inf|[-+]?\d+(?:\.\d+)?)\s*dB",output)
+                if mean: audio_levels["mean_db"]=mean.group(1)
+                if peak:
+                    audio_levels["peak_db"]=peak.group(1)
+                    if peak.group(1)=="-inf" or float(peak.group(1))<-40: issues.append("Audio stream is silent or too quiet to hear")
+                if levels.returncode: issues.append("Could not analyze exported audio levels")
+            if "unavailable" in str(project.get("audio_note","")).lower(): warnings.append("No speech narration: this export contains the original ambient score only.")
         subtitle_file=folder/"subtitles.srt"
         if subtitle_file.exists():
             subtitle_text=subtitle_file.read_text(encoding="utf-8")
@@ -404,9 +425,9 @@ def stage_action(project: dict[str, Any], stage: str) -> str:
                     if abs(last_end-expected_subtitles)>0.1: issues.append("Subtitle end timing does not match scene timeline")
                 except ValueError: issues.append("Subtitle timing format could not be verified")
         else: issues.append("SRT subtitle sidecar missing")
-        report={"status":"passed" if not issues else "needs_attention","scenes_expected":len(project["story"]["scenes"]),"scene_assets_verified":len(assets),"issues":issues,"ffprobe":media,"checked_at":now()}
+        report={"status":"passed" if not issues else "needs_attention","scenes_expected":len(project["story"]["scenes"]),"scene_assets_verified":len(assets),"audio_levels_db":audio_levels,"warnings":warnings,"issues":issues,"ffprobe":media,"checked_at":now()}
         project["qa"]=report
-        return "Quality inspection passed: artwork, subtitle cues and FFprobe media streams are valid." if not issues else "Quality inspection needs attention: "+"; ".join(issues)
+        return "Quality inspection passed: artwork, subtitle cues, media streams and non-silent audio are valid." if not issues else "Quality inspection needs attention: "+"; ".join(issues)
     raise ValueError("Unknown production stage")
 
 
