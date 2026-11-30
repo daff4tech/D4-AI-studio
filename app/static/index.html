@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101215"><title>DF4TECH — Animation Studio</title>
+<link rel="stylesheet" href="/static/studio.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark"><span></span><span></span><span></span></div><div><b>DF4TECH</b><small>ANIMATION STUDIO</small></div><button class="collapse" aria-label="Collapse sidebar">‹</button></div>
+    <div class="workspace-label">WORKSPACE <span class="online-dot"></span></div>
+    <nav class="main-nav" aria-label="Main navigation">
+      <button class="nav-item active" data-view="overview"><span class="nav-icon">◫</span>Studio overview</button>
+      <button class="nav-item" data-view="projects"><span class="nav-icon">▧</span>My projects <span class="nav-count" id="projectCount">0</span></button>
+      <button class="nav-item" data-view="agents"><span class="nav-icon">✳</span>Agent monitor</button>
+      <button class="nav-item" data-view="assets"><span class="nav-icon">▦</span>Asset library</button>
+    </nav>
+    <div class="side-section-title">PRODUCTION</div>
+    <nav class="main-nav">
+      <button class="nav-item" data-view="story"><span class="nav-icon">✎</span>Story editor</button>
+      <button class="nav-item" data-view="characters"><span class="nav-icon">♙</span>Character studio</button>
+      <button class="nav-item" data-view="storyboard"><span class="nav-icon">▤</span>Storyboard</button>
+      <button class="nav-item" data-view="animation"><span class="nav-icon">✳</span>Animation workspace</button>
+      <button class="nav-item" data-view="timeline"><span class="nav-icon">▥</span>Timeline & audio</button>
+      <button class="nav-item" data-view="export"><span class="nav-icon">⇧</span>Export center</button>
+    </nav>
+    <div class="side-spacer"></div>
+    <div class="free-card"><div class="free-lock">♧</div><div><strong>Free mode · locked</strong><p>Local-first. No paid calls.</p></div><span class="toggle-on"></span></div>
+    <button class="nav-item settings-link" data-view="providers"><span class="nav-icon">⚙</span>Provider settings</button>
+    <div class="profile"><div class="avatar">D</div><div><b>Local workspace</b><small>Personal studio</small></div><span class="more-dots">···</span></div>
+  </aside>
+  <main class="main-area">
+    <header class="topbar"><div class="breadcrumbs"><span>Workspace</span><i>/</i><b id="crumb">Studio overview</b></div><div class="top-actions"><div class="free-badge"><span class="check">✓</span> PERMANENT FREE MODE</div><button id="helpBtn" class="icon-button" title="About this build">?</button><div class="avatar small-avatar">D</div></div></header>
+    <section class="content" id="content"></section>
+    <div class="toast" id="toast"></div>
+  </main>
+</div>
+<div class="modal-backdrop" id="newModal" aria-hidden="true"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="closeModal">×</button><div class="eyebrow">START A NEW PRODUCTION</div><h2 id="modalTitle">What story are we telling?</h2><p class="muted">A local-first production board. Your idea and assets stay in your project folder.</p><label>Project name<input id="projectTitle" maxlength="100" value="Untitled animation"></label><label>Story idea<textarea id="projectIdea" rows="4" placeholder="Seekor robot kecil yang tersesat di hutan menemukan sebuah desa rahasia." minlength="8"></textarea></label><div class="form-row"><label>Visual language<select id="projectStyle"><option>Storybook 2D</option><option>Anime-inspired 2D</option><option>Cinematic illustration</option><option>Educational cartoon</option></select></label><label>Render preset<select id="projectPreset"><option>FAST</option><option selected>BALANCED</option><option>HIGH QUALITY</option></select></label></div><div class="modal-foot"><span>◉ Nothing billed. No cloud API.</span><button class="primary-btn" id="createBtn">Create project <span>↗</span></button></div></section></div>
+<script src="/static/studio.js"></script>
+</body></html>

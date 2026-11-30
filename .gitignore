@@ -1,0 +1,12 @@
+# Local Python environment / caches
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+
+# User-generated studio data (including MP4s, images, audio and project JSON)
+data/projects/*/
+!data/projects/.gitkeep
+
+# Local configuration
+.env
