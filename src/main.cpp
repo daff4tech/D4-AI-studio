@@ -9,6 +9,9 @@
 #if !defined(CONFIG_IDF_TARGET_ESP32C3)
 #error "This firmware pin audit targets ESP32-C3 only. Select ESP32C3 Dev Module."
 #endif
+#if !ARDUINO_USB_CDC_ON_BOOT
+#error "Enable USB CDC On Boot. UART0 pins GPIO20/21 are reserved for buttons."
+#endif
 #endif
 static df4::Display display;
 static df4::InputManager buttons;
