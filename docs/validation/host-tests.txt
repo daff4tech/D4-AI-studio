@@ -1,0 +1,10 @@
+PASS input: debounce, edge, chord, wrap, pin uniqueness
+PASS Snake: turns, bounds, reset, fruit, growth
+PASS Tetris: shapes, bounds, clear, lock, wrap
+PASS Breakout: levels, hits, lives, paddle
+PASS save: changed-only writes, reboot, reset, errors
+PASS menu: launch, pause, resume, restart, exit, reset cancel
+PASS soak: Snake (100 launches)
+PASS soak: Tetris (100 launches)
+PASS soak: Breakout (100 launches)
+PASS soak total: 334156 update iterations; bounds-checked draw calls

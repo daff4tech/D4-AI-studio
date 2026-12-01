@@ -1,0 +1,36 @@
+{
+  "audited_on": "2026-12-01",
+  "run_url": "https://github.com/daff4tech/D4-AI-studio/actions/runs/46595771842",
+  "head_sha": "6d139b8eff22e60cfd9887ba9e0d32986ca1e427",
+  "note": "firmware job passed; parallel Arduino CLI job failed during upstream download before compilation in this run",
+  "jobs": [
+    {
+      "name": "arduino-ide-equivalent",
+      "conclusion": "failure",
+      "url": "https://github.com/daff4tech/D4-AI-studio/actions/runs/46595771842/job/142464376625"
+    },
+    {
+      "name": "firmware",
+      "conclusion": "success",
+      "url": "https://github.com/daff4tech/D4-AI-studio/actions/runs/46595771842/job/142464377066"
+    }
+  ],
+  "memory_annotations": [
+    [
+      "Memory console",
+      "RAM:   [          ]   4.8% (used 15828 bytes from 327680 bytes) Flash: [==        ]  20.5% (used 268704 bytes from 1310720 bytes) "
+    ],
+    [
+      "Memory breakout",
+      "RAM:   [          ]   4.4% (used 14348 bytes from 327680 bytes) Flash: [==        ]  20.1% (used 263752 bytes from 1310720 bytes) "
+    ],
+    [
+      "Memory tetris",
+      "RAM:   [          ]   4.7% (used 15356 bytes from 327680 bytes) Flash: [==        ]  20.2% (used 264672 bytes from 1310720 bytes) "
+    ],
+    [
+      "Memory snake",
+      "RAM:   [          ]   4.4% (used 14476 bytes from 327680 bytes) Flash: [==        ]  20.1% (used 263612 bytes from 1310720 bytes) "
+    ]
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "validated_on": "2026-12-01",
+  "head_sha": "a8629964aca53df5278a158c93a010ca823b6150",
+  "run_url": "https://github.com/daff4tech/D4-AI-studio/actions/runs/46596228054",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "name": "firmware",
+      "conclusion": "success",
+      "url": "https://github.com/daff4tech/D4-AI-studio/actions/runs/46596228054/job/142465915703",
+      "evidence": [
+        {
+          "title": "Memory console",
+          "message": "RAM:   [          ]   4.8% (used 15828 bytes from 327680 bytes) Flash: [==        ]  20.5% (used 268704 bytes from 1310720 bytes) "
+        },
+        {
+          "title": "Memory breakout",
+          "message": "RAM:   [          ]   4.4% (used 14348 bytes from 327680 bytes) Flash: [==        ]  20.1% (used 263752 bytes from 1310720 bytes) "
+        },
+        {
+          "title": "Memory tetris",
+          "message": "RAM:   [          ]   4.7% (used 15356 bytes from 327680 bytes) Flash: [==        ]  20.2% (used 264672 bytes from 1310720 bytes) "
+        },
+        {
+          "title": "Memory snake",
+          "message": "RAM:   [          ]   4.4% (used 14476 bytes from 327680 bytes) Flash: [==        ]  20.1% (used 263612 bytes from 1310720 bytes) "
+        }
+      ]
+    },
+    {
+      "name": "arduino-ide-equivalent",
+      "conclusion": "success",
+      "url": "https://github.com/daff4tech/D4-AI-studio/actions/runs/46596228054/job/142465916318",
+      "evidence": [
+        {
+          "title": "Arduino CLI build",
+          "message": "Sketch uses 270526 bytes (20%) of program storage space. Maximum is 1310720 bytes.\nGlobal variables use 16076 bytes (4%) of dynamic memory, leaving 311604 bytes for local variables. Maximum is 327680 bytes."
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 15461522291,
+      "name": "df4tech-firmware-and-build-logs",
+      "size_in_bytes": 10720848,
+      "expires_at": "2026-12-15T07:12:22Z"
+    },
+    {
+      "id": 15461084437,
+      "name": "df4tech-arduino-firmware-and-log",
+      "size_in_bytes": 3416887,
+      "expires_at": "2026-12-15T07:11:41Z"
+    }
+  ],
+  "hardware_tested": false
+}
