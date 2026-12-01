@@ -8,6 +8,7 @@ cp -R src artifacts/DF4TECH_POCKET/
 index=https://espressif.github.io/arduino-esp32/package_esp32_index.json
 build() {
   arduino-cli core update-index --additional-urls "$index"
+  if [[ ${DF4_REFRESH_ARDUINO_CACHE:-0} == 1 ]]; then python3 tools/warm_arduino_cache.py; fi
   arduino-cli core install esp32:esp32@2.0.17 --additional-urls "$index"
   arduino-cli lib install --no-deps 'Adafruit GFX Library@1.11.11'
   arduino-cli lib install --no-deps 'Adafruit BusIO@1.16.1'

@@ -31,12 +31,10 @@ jobs:
       - name: Report memory
         run: |
           for env in snake tetris breakout console; do
-            metrics=$(grep -E '^(RAM|Flash):' "artifacts/$env-build.log" | tr '\n' ' ')
-            echo "::notice title=Memory $env::$metrics"
             echo "### $env" >> "$GITHUB_STEP_SUMMARY"
             grep -E '^(RAM|Flash):' "artifacts/$env-build.log" >> "$GITHUB_STEP_SUMMARY"
           done
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: df4tech-firmware-and-build-logs
@@ -51,12 +49,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install pyserial==3.5
       - uses: arduino/setup-arduino-cli@v2.1.0
         with:
           version: '1.6.0'
       - name: Compile clean Arduino sketch using pinned core and libraries
         run: tools/build_arduino.sh
-      - uses: actions/upload-artifact@v5
+        env:
+          DF4_REFRESH_ARDUINO_CACHE: '1'
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: df4tech-arduino-firmware-and-log
