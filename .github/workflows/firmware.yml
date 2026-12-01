@@ -9,24 +9,24 @@ jobs:
   firmware:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
       - run: pip install platformio==6.1.18
       - name: Host logic tests (ASan and UBSan, not hardware simulation)
         run: tools/test_host.sh
       - name: Build Snake in isolation first
-        run: pio run -e snake | tee artifacts/snake-build.log
+        run: tools/build_ci.sh snake
         shell: bash --noprofile --norc -eo pipefail {0}
       - name: Build Tetris in isolation
-        run: pio run -e tetris | tee artifacts/tetris-build.log
+        run: tools/build_ci.sh tetris
         shell: bash --noprofile --norc -eo pipefail {0}
       - name: Build Breakout in isolation
-        run: pio run -e breakout | tee artifacts/breakout-build.log
+        run: tools/build_ci.sh breakout
         shell: bash --noprofile --norc -eo pipefail {0}
       - name: Build integrated console
-        run: pio run -e console | tee artifacts/console-build.log
+        run: tools/build_ci.sh console
         shell: bash --noprofile --norc -eo pipefail {0}
       - name: Report memory
         run: |
@@ -36,7 +36,7 @@ jobs:
             echo "### $env" >> "$GITHUB_STEP_SUMMARY"
             grep -E '^(RAM|Flash):' "artifacts/$env-build.log" >> "$GITHUB_STEP_SUMMARY"
           done
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         if: always()
         with:
           name: df4tech-firmware-and-build-logs
