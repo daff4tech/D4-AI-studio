@@ -12,7 +12,7 @@ Input InputFilter::sample(uint8_t raw, uint32_t now) {
     }
   }
   raw_=raw; out.held=stable_;
-  const uint8_t combo=bit(Key::Left)|bit(Key::Right);
+  const uint8_t combo=keyBit(Key::Left)|keyBit(Key::Right);
   if ((stable_ & combo)==combo) {
     if (!chord_) { chordAt_=now; chord_=true; }
     if (!fired_ && uint32_t(now-chordAt_)>=PAUSE_HOLD_MS) { out.pause=true; fired_=true; }

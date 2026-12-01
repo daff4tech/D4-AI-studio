@@ -13,23 +13,23 @@
 #include "../src/games/tetris/tetris_game.cpp"
 #include "../src/games/breakout/breakout_game.cpp"
 using namespace df4;
-static Input key(Key k) { Input i; i.held=i.pressed=bit(k); return i; }
+static Input key(Key k) { Input i; i.held=i.pressed=keyBit(k); return i; }
 static void testInput() {
   InputFilter f;
-  assert(!f.sample(bit(Key::A),0).pressed);
+  assert(!f.sample(keyBit(Key::A),0).pressed);
   assert(!f.sample(0,10).pressed); // bounce
-  assert(!f.sample(bit(Key::A),20).pressed);
-  assert(f.sample(bit(Key::A),45).hit(Key::A));
-  assert(!f.sample(bit(Key::A),200).pressed);
-  f.sample(0,201); assert(f.sample(0,226).released==bit(Key::A));
-  const auto chord=bit(Key::Left)|bit(Key::Right);
+  assert(!f.sample(keyBit(Key::A),20).pressed);
+  assert(f.sample(keyBit(Key::A),45).hit(Key::A));
+  assert(!f.sample(keyBit(Key::A),200).pressed);
+  f.sample(0,201); assert(f.sample(0,226).released==keyBit(Key::A));
+  const auto chord=keyBit(Key::Left)|keyBit(Key::Right);
   f.sample(chord,300); assert(!f.sample(chord,325).pause);
   assert(!f.sample(chord,1024).pause); assert(f.sample(chord,1025).pause);
   assert(!f.sample(chord,2000).pause); // one-shot
   f.sample(0,2001); f.sample(0,2026);
   f.sample(chord,2100); f.sample(chord,2125); assert(f.sample(chord,2825).pause);
   InputFilter wrap;
-  wrap.sample(bit(Key::Up),UINT32_MAX-10); assert(wrap.sample(bit(Key::Up),20).hit(Key::Up));
+  wrap.sample(keyBit(Key::Up),UINT32_MAX-10); assert(wrap.sample(keyBit(Key::Up),20).hit(Key::Up));
   for (unsigned a=0;a<10;++a) for (unsigned b=a+1;b<10;++b) {
     const int pins[]={TFT_SCLK,TFT_MOSI,TFT_DC,TFT_CS,TFT_RST,0,1,3,20,21}; assert(pins[a]!=pins[b]);
   }
@@ -58,11 +58,11 @@ static void testTetris() {
   for(int x=0;x<10;++x) assert(screen[x][0]==0);
   assert(screen[3][19]==2);
   // Invalid spawn: previously wrote over occupied cells / unsafe coordinates.
-  g.init(0); memset(screen,1,sizeof(screen)); // use valid cells, not 0x01010101
-  for(int x=0;x<10;++x) for(int y=0;y<20;++y) screen[x][y]=1;
-  pos={4,18}; block=blocks[1]; rot=0;
-  ReviseScreen({4,19},0); // piece still fits
-  ReviseScreen({4,20},0); // floor lock + full rows clear may create room
+  g.init(0); memset(screen,0,sizeof(screen));
+  for(int x=3;x<=6;++x) for(int y=0;y<4;++y) screen[x][y]=1;
+  pos={4,19}; block=blocks[1]; rot=0;
+  for(auto p: block.square[0]) screen[pos.X+p.X][pos.Y+p.Y]=block.color;
+  ReviseScreen({4,20},0); assert(gameover); // floor lock, then occupied spawn
   g.init(UINT32_MAX-10); g.update(50); // millis wrap
 }
 static void testBreakout() {

@@ -102,6 +102,7 @@ class TetrisGame final: public Game {
 public:
   const char* name() const override { return "Tetris"; }
   const char* id() const override { return "tetris"; }
+  void icon(Display& d,int x,int y) override { for (int i=0;i<3;++i) d.tft.fillRect(x+i*4,y+4,3,4,ST7735_MAGENTA); d.tft.fillRect(x+4,y,3,4,ST7735_MAGENTA); }
   void init(uint32_t now) override {
     using namespace falling;
     memset(screen,0,sizeof(screen)); memset(rendered_,255,sizeof(rendered_));

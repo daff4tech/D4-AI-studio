@@ -27,3 +27,6 @@ struct FakeSerial {
   template<class... T> void printf(const char*,T...) {}
 };
 inline FakeSerial Serial;
+
+// Match a real Arduino macro which previously exposed an API naming conflict.
+#define bit(b) (1UL << (b))

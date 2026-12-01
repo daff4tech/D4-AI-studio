@@ -1,4 +1,5 @@
 #include "core/game_manager.h"
+#include "core/config.h"
 namespace df4 {
 using Factory=Game& (*)();
 static const Factory games[]={
@@ -12,6 +13,7 @@ static const Factory games[]={
   breakoutGame,
 #endif
 };
+static_assert(sizeof(games)/sizeof(games[0])<=MAX_GAMES,"Increase save capacity before adding more games");
 size_t gameCount() { return sizeof(games)/sizeof(games[0]); }
 Game& gameAt(size_t index) { return games[index < gameCount() ? index : 0](); }
 }

@@ -14,6 +14,7 @@ class SnakeGame final: public Game {
 public:
   const char* name() const override { return "Snake"; }
   const char* id() const override { return "snake"; }
+  void icon(Display& d,int x,int y) override { for (int i=0;i<3;++i) d.tft.fillRect(x+i*4,y+4,3,4,ST7735_GREEN); d.tft.fillRect(x+8,y,3,4,ST7735_CYAN); }
   void init(uint32_t now) override { snake_.reset(); fruit_.randomize(&snake_); won_=false; tick_=now; shown_=UINT32_MAX; memset(rendered_,255,sizeof(rendered_)); }
   void handleInput(const Input& in) override {
     if (in.hit(Key::Up)) snake_.turn(UP);

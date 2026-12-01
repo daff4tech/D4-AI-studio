@@ -24,7 +24,7 @@ void Console::tick(const Input& in,uint32_t now) {
     size_t count=0;
     switch(screen_) {
       case Screen::Main: count=4; break;
-      case Screen::Select: count=gameCount(); break;
+      case Screen::Select: case Screen::Scores: count=gameCount(); break;
       case Screen::Settings: count=4; break;
       case Screen::Paused: count=3; break;
       case Screen::GameOver: count=2; break;
@@ -88,7 +88,13 @@ void Console::render(uint32_t now) {
     case Screen::Main:
       title="POCKET CONSOLE"; lines[0]="PLAY"; lines[1]="HIGH SCORES"; lines[2]="SETTINGS"; lines[3]="ABOUT"; count=4; break;
     case Screen::Select:
-      title="SELECT GAME"; count=gameCount(); for (size_t i=0;i<count;++i) lines[i]=gameAt(i).name(); break;
+      title="SELECT GAME";
+      for (size_t i=(selected_/5)*5;i<gameCount() && i<(selected_/5)*5+5;++i) {
+        const int y=32+(i%5)*21;
+        if (i==selected_) d_.tft.drawRect(0,y-4,128,19,ST7735_CYAN);
+        gameAt(i).icon(d_,8,y); d_.text(30,y,gameAt(i).name(),i==selected_?ST7735_YELLOW:ST7735_WHITE);
+      }
+      break;
     case Screen::Settings:
       title="SETTINGS";
       lines[0]=saves_.rotation()==0?"Orientation: 0":"Orientation: 180";
@@ -103,9 +109,9 @@ void Console::render(uint32_t now) {
       title="RESET ALL SCORES?"; lines[0]="Cancel"; lines[1]="Yes, reset"; count=2; break;
     case Screen::Scores:
       title="HIGH SCORES";
-      for (size_t i=0;i<gameCount();++i) {
-        char line[24]; snprintf(line,sizeof(line),"%s: %lu",gameAt(i).name(),(unsigned long)saves_.high(i));
-        d_.text(4,36+i*24,line);
+      for (size_t i=(selected_/5)*5;i<gameCount() && i<(selected_/5)*5+5;++i) {
+        char line[32]; snprintf(line,sizeof(line),"%s: %lu",gameAt(i).name(),(unsigned long)saves_.high(i));
+        d_.text(4,32+(i%5)*21,line,i==selected_?ST7735_YELLOW:ST7735_WHITE);
       }
       break;
     case Screen::About:

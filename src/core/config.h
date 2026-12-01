@@ -7,5 +7,5 @@ constexpr int BUTTON_PINS[] = {0, 1, 3, 20, 21};
 constexpr uint32_t SPI_HZ = 16000000; // conservative starting point; validate on real wiring
 constexpr uint32_t DEBOUNCE_MS = 25;
 constexpr uint32_t PAUSE_HOLD_MS = 700;
-constexpr unsigned GAME_COUNT = 3;
+constexpr unsigned MAX_GAMES = 16;
 }

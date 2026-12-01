@@ -240,14 +240,15 @@ class BreakoutGame final: public Game {
   uint32_t tick_=0, shown_=UINT32_MAX;
   uint8_t rendered_[5][8] = {};
   int oldBallX_=0,oldBallY_=0,oldPaddleX_=0;
-  uint8_t shownLives_=0;
+  uint8_t shownLives_=0, shownLevel_=255;
 public:
   const char* name() const override { return "Breakout"; }
   const char* id() const override { return "breakout"; }
+  void icon(Display& d,int x,int y) override { for (int i=0;i<3;++i) d.tft.fillRect(x+i*4,y,3,3,ST7735_YELLOW); d.tft.fillRect(x+2,y+8,8,2,ST7735_CYAN); }
   void init(uint32_t now) override {
     using namespace bricks;
     g_level=0; g_score=0; lives=3; ended=false; controls={}; tick_=now;
-    shown_=UINT32_MAX; shownLives_=0; memset(rendered_,255,sizeof(rendered_)); startBattleField(true);
+    shown_=UINT32_MAX; shownLives_=0; shownLevel_=255; memset(rendered_,255,sizeof(rendered_)); startBattleField(true);
   }
   void handleInput(const Input& in) override { bricks::controls=in; }
   void update(uint32_t now) override {
@@ -260,9 +261,9 @@ public:
     static const uint16_t colors[]={0,0x8410,ST7735_RED,ST7735_YELLOW,ST7735_BLUE,ST7735_MAGENTA,ST7735_GREEN,ST7735_WHITE,0xFD20,ST7735_CYAN};
     if (force) memset(rendered_,255,sizeof(rendered_));
     if (force || shown_!=g_score) { d.header(name(),g_score); shown_=g_score; }
-    if (force || shownLives_!=lives) {
+    if (force || shownLives_!=lives || shownLevel_!=g_level) {
       char buf[24]; snprintf(buf,sizeof(buf),"Lives %u  Level %u",lives,g_level+1);
-      d.text(2,151,buf); shownLives_=lives;
+      d.text(2,151,buf); shownLives_=lives; shownLevel_=g_level;
     }
     // Erase only moving objects; redraw any brick intersected by their old rectangle.
     if (!force) {
