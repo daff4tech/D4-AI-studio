@@ -1,0 +1,167 @@
+{
+  "audited_on": "2026-12-01",
+  "method": "GitHub API metadata + shallow clone/source inspection; no hardware execution",
+  "repositories": [
+    {
+      "full_name": "vmednis/arduino-snake-game",
+      "html_url": "https://github.com/vmednis/arduino-snake-game",
+      "description": "Snake game running on esp32, displayed on SSD1306 controlled OLED, developed in Arduino.",
+      "language": "C++",
+      "pushed_at": "2021-09-06T09:31:18Z",
+      "archived": false,
+      "license": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "default_branch": "main",
+      "audited_commit": "554f09fec45c5109ff877065fba32531a819f9ec"
+    },
+    {
+      "archived": false,
+      "default_branch": "master",
+      "full_name": "MhageGH/esp32_ST7735_Tetris",
+      "html_url": "https://github.com/MhageGH/esp32_ST7735_Tetris",
+      "language": "Objective-C",
+      "license": {
+        "key": "mit",
+        "name": "MIT License",
+        "node_id": "MDc6TGljZW5zZTEz",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit"
+      },
+      "pushed_at": "2018-08-14T07:49:44Z",
+      "audited_commit": "b90ded8d9f8ba6e31d4e5b7cbfb50e35050fc5ed"
+    },
+    {
+      "full_name": "lexus2k/ssd1306",
+      "html_url": "https://github.com/lexus2k/ssd1306",
+      "description": "Driver for SSD1306, SSD1331, SSD1351, IL9163, ILI9341, ST7735, PCD8544, Nokia 5110 displays running on Arduino/ESP32/Linux (Rasperry) platforms",
+      "language": "C",
+      "pushed_at": "2026-11-23T19:54:00Z",
+      "archived": false,
+      "license": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "default_branch": "master",
+      "audited_commit": "4aa06722b1a3619f92d65f02a8270cfc2147e4a9"
+    },
+    {
+      "full_name": "Gamebuino/Gamebuino-Classic",
+      "html_url": "https://github.com/Gamebuino/Gamebuino-Classic",
+      "description": "An Arduino based game console, visit gamebuino.com",
+      "language": "C++",
+      "pushed_at": "2021-01-29T11:46:48Z",
+      "archived": false,
+      "license": null,
+      "default_branch": "master",
+      "audited_commit": "ab82e57ec2efd280f7ad193be81ec8b88fd38c0b"
+    },
+    {
+      "full_name": "rosmianto/gamebuino-esp32",
+      "html_url": "https://github.com/rosmianto/gamebuino-esp32",
+      "description": "An ESP32 Port for Handheld Game Console Gamebuino",
+      "language": "C",
+      "pushed_at": "2020-02-12T08:41:35Z",
+      "archived": false,
+      "license": null,
+      "default_branch": "porting-effort",
+      "audited_commit": "a1bf1769d1cda3ff58f0e96c1ab868b0611a97e2"
+    },
+    {
+      "full_name": "mrt-prodz/ATmega328-Flappy-Bird-Clone",
+      "html_url": "https://github.com/mrt-prodz/ATmega328-Flappy-Bird-Clone",
+      "description": "Flappy Bird clone made for the ATmega328 and Sainsmart 1.8\" TFT screen (ST7735)",
+      "language": "Arduino",
+      "pushed_at": "2017-12-25T14:43:03Z",
+      "archived": false,
+      "license": null,
+      "default_branch": "master",
+      "audited_commit": "004319a4da98dc79e097149355f861adf17ff3b6"
+    },
+    {
+      "full_name": "Circuit-Digest/ESP32-Retro-Game-Console",
+      "html_url": "https://github.com/Circuit-Digest/ESP32-Retro-Game-Console",
+      "description": null,
+      "language": null,
+      "pushed_at": "2025-08-27T07:25:12Z",
+      "archived": false,
+      "license": null,
+      "default_branch": "main",
+      "audited_commit": "0d196840ee8f77c905e683b12fc34a1e7cc7cf4d"
+    },
+    {
+      "full_name": "MateKingGamer/esp32-mini-games",
+      "html_url": "https://github.com/MateKingGamer/esp32-mini-games",
+      "description": null,
+      "language": "C++",
+      "pushed_at": "2025-09-03T01:07:41Z",
+      "archived": false,
+      "license": null,
+      "default_branch": "main",
+      "audited_commit": "a9b4cfb015a6a3cc7d48582c7eb782e776961e74"
+    },
+    {
+      "full_name": "ondt/arduino-snake",
+      "html_url": "https://github.com/ondt/arduino-snake",
+      "description": "Snake game for Arduino",
+      "language": "C++",
+      "pushed_at": "2020-09-03T14:43:17Z",
+      "archived": false,
+      "license": {
+        "key": "gpl-3.0",
+        "name": "GNU General Public License v3.0",
+        "spdx_id": "GPL-3.0",
+        "url": "https://api.github.com/licenses/gpl-3.0",
+        "node_id": "MDc6TGljZW5zZTk="
+      },
+      "default_branch": "master",
+      "audited_commit": "295e7883e9a3e112bda7f8e6aad63d485326bcd9"
+    },
+    {
+      "full_name": "eholk/Arduino-Pong",
+      "html_url": "https://github.com/eholk/Arduino-Pong",
+      "description": "A simple Pong game for the Arduino which uses one of the OLED displays from Adafruit.",
+      "language": "Arduino",
+      "pushed_at": "2014-06-17T02:07:26Z",
+      "archived": false,
+      "license": null,
+      "default_branch": "master",
+      "audited_commit": "beecf39587177f459d04e234a56367a374b00740"
+    },
+    {
+      "full_name": "ruction/arduino-pong",
+      "html_url": "https://github.com/ruction/arduino-pong",
+      "description": ":video_game: Implementation of Pong with Arduino Nano and I2C OLED 128x64",
+      "language": "Arduino",
+      "pushed_at": "2016-12-20T23:42:23Z",
+      "archived": false,
+      "license": null,
+      "default_branch": "master",
+      "audited_commit": "b65c763c5a9f7fa63bd7cf2f59d3669cef93cd4b"
+    },
+    {
+      "full_name": "corax89/esp8266_game_engine",
+      "html_url": "https://github.com/corax89/esp8266_game_engine",
+      "description": "Used ili9341 or ST7735. Contains a virtual machine running games from RAM.",
+      "language": "C++",
+      "pushed_at": "2021-04-09T19:35:11Z",
+      "archived": false,
+      "license": {
+        "key": "gpl-3.0",
+        "name": "GNU General Public License v3.0",
+        "spdx_id": "GPL-3.0",
+        "url": "https://api.github.com/licenses/gpl-3.0",
+        "node_id": "MDc6TGljZW5zZTk="
+      },
+      "default_branch": "master",
+      "audited_commit": "d23560cd5a48cbbde90103b7eeb629a57df69844"
+    }
+  ]
+}
